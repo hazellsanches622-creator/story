@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剧本转视频平台</title>
+</head>
+<body>
+    <h1>上传剧本并生成视频</h1>
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <label for="script">选择剧本文件：</label>
+        <input type="file" name="script" id="script" required>
+        <button type="submit">上传剧本</button>
+    </form>
+
+    {% if video_path %}
+        <h2>视频生成成功！</h2>
+        <video width="640" height="480" controls>
+            <source src="{{ video_path }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    {% endif %}
+</body>
+</html>
